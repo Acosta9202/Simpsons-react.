@@ -1,0 +1,48 @@
+import { useState } from "react";
+
+export default function App() {
+  const [donas, setDonas] = useState(0);
+  const agregarDonas = () => setDonas(donas + 2);
+
+  const [personaje, setPersonaje] = useState("Homero");
+  const cambiarPersonaje = () =>
+    setPersonaje(personaje === "Homero" ? "Bart" : "Homero");
+
+  const [cervezas, setCervezas] = useState(0);
+  const sumarCerveza = () => setCervezas(cervezas + 1);
+
+  const [puntos, setPuntos] = useState(0);
+  const sumar10 = () => setPuntos(puntos + 10);
+  const restar5 = () => setPuntos(puntos - 5);
+
+  return (
+    <main style={{ fontFamily: "system-ui", padding: 24 }}>
+      <h1>🍩 Contador de Donas de Homero</h1>
+      <p>
+        Homero tiene <strong>{donas}</strong> donas.
+      </p>
+      <button onClick={agregarDonas}>Agregar 2 donas</button>
+
+      <hr />
+
+      <h1>👥 Cambiar Personaje</h1>
+      <p>
+        El personaje actual es: <strong>{personaje}</strong>
+      </p>
+      <button onClick={cambiarPersonaje}>Cambiar</button>
+
+      <hr />
+
+      <h1> 🍻Cervezas de Barne</h1>
+      <p>Barney tiene {cervezas} cervezas.</p>
+      <button onClick={sumarCerveza}>Agregar cerveza</button>
+
+      <hr />
+
+      <h1> 💯Puntos</h1>
+      <p>Tenés {puntos} puntos.</p>
+      <button onClick={sumar10}>Sumar 10</button>
+      <button onClick={restar5}>Restar 5</button>
+    </main>
+  );
+}
